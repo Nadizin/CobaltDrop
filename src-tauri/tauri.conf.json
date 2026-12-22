@@ -1,0 +1,79 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Cobalt Drop",
+  "version": "0.1.0",
+  "identifier": "com.cobaltdrop.app",
+  "build": {
+    "beforeDevCommand": "node browser-extension/sync.mjs && npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "node browser-extension/sync.mjs && npm run build",
+    "frontendDist": "../build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "Cobalt Drop",
+        "width": 1100,
+        "height": 720,
+        "minWidth": 800,
+        "minHeight": 560,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "backgroundColor": "#000000"
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": []
+      }
+    },
+    "macOSPrivateApi": true
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": [
+          "cobaltdrop"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "Cobalt Drop",
+    "copyright": "Copyright (C) Cobalt Drop contributors. GPL-3.0",
+    "category": "Utility",
+    "shortDescription": "Lightweight cross-platform media and course downloader",
+    "createUpdaterArtifacts": false,
+    "resources": {
+      "../browser-extension/chrome/": "browser-extension/chrome/",
+      "../browser-extension/firefox/": "browser-extension/firefox/"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "entitlements": "Entitlements.plist",
+      "minimumSystemVersion": "10.15"
+    },
+    "linux": {
+      "deb": {
+        "desktopTemplate": "./desktop.template",
+        "depends": ["xdg-utils"]
+      },
+      "rpm": {
+        "desktopTemplate": "./desktop.template",
+        "depends": ["xdg-utils"]
+      }
+    }
+  }
+}

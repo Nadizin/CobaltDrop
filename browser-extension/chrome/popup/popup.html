@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <div class="header-left">
+        <img src="../icons/active-24.png" alt="" class="logo">
+        <span class="title">Cobalt Drop</span>
+        <button type="button" class="status-pill muted" id="bridge-status-pill" title="Cobalt Drop connection status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-label" id="bridge-status-label">Checking…</span>
+        </button>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-open-app" title="Open Cobalt Drop" aria-label="Open Cobalt Drop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 3h6v6"/>
+            <path d="M10 14 21 3"/>
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-open-settings" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="site-pause-banner" id="site-pause-banner" hidden>
+      <label class="site-pause-row">
+        <span class="site-pause-text" id="site-pause-label">Pause capture on this site</span>
+        <span class="toggle small">
+          <input type="checkbox" id="site-pause-toggle" role="switch" aria-label="Pause download capture on this site">
+          <span class="toggle-slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <div class="declined-banner" id="declined-banner" hidden role="status">
+      <span class="declined-text" id="declined-text"></span>
+      <button type="button" class="declined-dismiss" id="declined-dismiss" aria-label="Dismiss notice">&times;</button>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="page" id="tab-page">Page</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="downloads" id="tab-downloads">
+        <span id="tab-downloads-label">Downloads</span>
+        <span class="tab-badge" id="tab-downloads-badge" hidden>0</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="settings" id="tab-settings">Settings</button>
+    </nav>
+
+    <main id="panel-page" class="panel" role="tabpanel" aria-labelledby="tab-page">
+      <div id="content" class="content">
+        <div class="state-empty">
+          <div class="listening-dot"></div>
+        </div>
+      </div>
+
+      <details class="page-tools" id="page-tools">
+        <summary class="page-tools-summary">
+          <span>More page tools</span>
+          <span class="tools-chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+        <div class="page-tools-grid">
+          <button type="button" class="tool-btn" id="btn-scan-images" title="Scan downloadable images on this page">Images</button>
+          <button type="button" class="tool-btn" id="btn-save-page" title="Save this page as single offline .html">Save Page</button>
+          <button type="button" class="tool-btn" id="btn-subtitles" title="Download subtitles (.srt)">Subtitles</button>
+          <button type="button" class="tool-btn" id="btn-share-ai" title="Send transcript + frames to AI clipboard">Send to AI</button>
+          <button type="button" class="tool-btn" id="btn-clone-site" title="Clone site offline into Gallery">Clone Site</button>
+        </div>
+        <div id="images-drawer" class="images-drawer" hidden></div>
+      </details>
+
+      <div class="signin-footer" id="cookie-capture">
+        <label class="site-signin-row" id="site-signin-row">
+          <input type="checkbox" id="site-signin-toggle" checked>
+          <span>Use browser sign-in</span>
+        </label>
+        <button type="button" class="sync-pill" id="cookie-capture-btn">
+          <span id="cookie-capture-label">Sync cookies</span>
+        </button>
+      </div>
+    </main>
+
+    <section id="panel-downloads" class="panel" role="tabpanel" aria-labelledby="tab-downloads" hidden>
+      <div class="dl-controls">
+        <input type="search" id="dl-search" class="dl-search" placeholder="Search downloads…" autocomplete="off" spellcheck="false" aria-label="Search downloads">
+        <div class="dl-filters" role="group" aria-label="Filter downloads">
+          <button type="button" class="filter-chip active" data-filter="all">All <span class="chip-count" data-count="all">0</span></button>
+          <button type="button" class="filter-chip" data-filter="active">Active <span class="chip-count" data-count="active">0</span></button>
+          <button type="button" class="filter-chip" data-filter="done">Done <span class="chip-count" data-count="done">0</span></button>
+          <button type="button" class="filter-chip" data-filter="failed">Failed <span class="chip-count" data-count="failed">0</span></button>
+        </div>
+      </div>
+      <div id="downloads-content" class="downloads-content"></div>
+      <div class="dl-footer">
+        <button type="button" class="mini-btn" id="btn-clear-completed">Clear completed</button>
+        <button type="button" class="mini-btn accent" id="btn-dl-open-app">Open Cobalt Drop</button>
+      </div>
+    </section>
+
+    <section id="panel-settings" class="panel" role="tabpanel" aria-labelledby="tab-settings" hidden>
+      <div class="settings-list">
+        <label class="setting-row">
+          <span class="setting-copy">
+            <span class="setting-title">Intercept browser downloads</span>
+            <span class="setting-desc">Send large files straight to Cobalt Drop</span>
+          </span>
+          <span class="toggle small">
+            <input type="checkbox" id="takeover-toggle" role="switch" aria-label="Intercept browser downloads">
+            <span class="toggle-slider"></span>
+          </span>
+        </label>
+
+        <label class="setting-row">
+          <span class="setting-copy">
+            <span class="setting-title">Media &amp; course stream sniffer</span>
+            <span class="setting-desc">Detect videos, HLS, DASH &amp; subtitles</span>
+          </span>
+          <span class="toggle small">
+            <input type="checkbox" id="sniffer-toggle" role="switch" aria-label="Media and course stream sniffer">
+            <span class="toggle-slider"></span>
+          </span>
+        </label>
+
+        <label class="setting-row">
+          <span class="setting-copy">
+            <span class="setting-title">Floating download button on videos</span>
+            <span class="setting-desc">Works inside embedded course players too</span>
+          </span>
+          <span class="toggle small">
+            <input type="checkbox" id="overlay-toggle" role="switch" aria-label="Floating download button on videos">
+            <span class="toggle-slider"></span>
+          </span>
+        </label>
+
+        <label class="setting-row sub-setting" id="overlay-fullscreen-row" hidden>
+          <span class="setting-copy">
+            <span class="setting-title">Hide in fullscreen</span>
+          </span>
+          <span class="toggle small">
+            <input type="checkbox" id="overlay-fullscreen-toggle" role="switch" aria-label="Hide floating button in fullscreen" checked>
+            <span class="toggle-slider"></span>
+          </span>
+        </label>
+
+        <label class="setting-row" id="deep-search-group" hidden>
+          <span class="setting-copy">
+            <span class="setting-title">Deep Search (HLS/DASH)</span>
+            <span class="setting-desc">Find hidden playlists generated in-page</span>
+          </span>
+          <span class="toggle small">
+            <input type="checkbox" id="deep-search-toggle" role="switch" aria-label="Deep Search">
+            <span class="toggle-slider"></span>
+          </span>
+        </label>
+
+        <label class="setting-row">
+          <span class="setting-copy">
+            <span class="setting-title">Bring Cobalt Drop to front on download</span>
+            <span class="setting-desc">Focus desktop app when sending links</span>
+          </span>
+          <span class="toggle small">
+            <input type="checkbox" id="open-app-toggle" role="switch" aria-label="Bring Cobalt Drop to front on download">
+            <span class="toggle-slider"></span>
+          </span>
+        </label>
+
+        <label class="setting-row" data-store-exclude="h264" id="h264-group">
+          <span class="setting-copy">
+            <span class="setting-title">Force H.264 on YouTube</span>
+            <span class="setting-desc">Lighter playback on older hardware</span>
+          </span>
+          <span class="toggle small">
+            <input type="checkbox" id="h264-toggle" role="switch" aria-label="Force H.264 on YouTube">
+            <span class="toggle-slider"></span>
+          </span>
+        </label>
+      </div>
+      <div class="settings-footer">
+        <button type="button" class="link-btn" id="btn-advanced-options">Advanced rules &amp; pairing…</button>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

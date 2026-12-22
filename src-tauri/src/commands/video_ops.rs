@@ -1,0 +1,153 @@
+use omniget_core::core::ffmpeg_ops;
+use serde::Serialize;
+use std::path::{Path, PathBuf};
+
+#[derive(Clone, Serialize)]
+pub struct VideoOpProposal {
+    pub args: Vec<String>,
+    pub out_ext: String,
+}
+
+#[derive(Clone, Serialize)]
+pub struct VideoOpResult {
+    pub output_path: String,
+}
+
+fn ensure_input(input: &str) -> Result<PathBuf, String> {
+    let p = PathBuf::from(input);
+    if !p.is_file() {
+        return Err("Input file not found".to_string());
+    }
+    Ok(p)
+}
+
+fn output_for(input: &Path, tag: &str, ext: &str) -> PathBuf {
+    let stem = input
+        .file_stem()
+        .map(|s| s.to_string_lossy().to_string())
+        .unwrap_or_else(|| "output".to_string());
+    let dir = input.parent().map(PathBuf::from).unwrap_or_default();
+    dir.join(format!("{stem}.{tag}.{ext}"))
+}
+
+#[cfg(not(target_os = "android"))]
+async fn run_ffmpeg(input: &Path, args: &[String], output: &Path) -> Result<(), String> {
+    let ffmpeg = omniget_core::core::dependencies::find_tool("ffmpeg")
+        .await
+        .ok_or_else(|| "ffmpeg unavailable".to_string())?;
+
+    let mut cmd = omniget_core::core::process::command(&ffmpeg);
+    cmd.arg("-y")
+        .arg("-i")
+        .arg(input.to_string_lossy().to_string());
+    for a in args {
+        cmd.arg(a);
+    }
+    cmd.arg(output.to_string_lossy().to_string());
+
+    let status = cmd
+        .status()
+        .await
+        .map_err(|e| format!("ffmpeg failed to start: {}", e))?;
+
+    if !status.success() {
+        return Err("ffmpeg processing failed".to_string());
+    }
+    Ok(())
+}
+
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct SilenceEstimate {
+    pub total_secs: f64,
+    pub silence_secs: f64,
+    pub saved_percent: f64,
+}
+
+#[cfg(not(target_os = "android"))]
+#[tauri::command]
+pub async fn video_op_silence_estimate(input: String) -> Result<SilenceEstimate, String> {
+    let input_path = ensure_input(&input)?;
+    let ffmpeg = omniget_core::core::dependencies::find_tool("ffmpeg")
+        .await
+        .ok_or_else(|| "ffmpeg unavailable".to_string())?;
+
+    let total_us = omniget_core::core::ffmpeg::get_duration_us(&input_path)
+        .await
+        .map_err(|e| format!("could not read duration: {}", e))?;
+    let total_secs = total_us as f64 / 1_000_000.0;
+
+    let mut cmd = omniget_core::core::process::command(&ffmpeg);
+    cmd.arg("-i").arg(input_path.to_string_lossy().to_string());
+    for arg in ffmpeg_ops::silence_probe_args() {
+        cmd.arg(arg);
+    }
+    let output = cmd
+        .arg("-")
+        .output()
+        .await
+        .map_err(|e| format!("ffmpeg failed: {}", e))?;
+
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    let silence_secs = ffmpeg_ops::estimate_removable_secs(&stderr);
+    let saved_percent = if total_secs > 0.0 {
+        (silence_secs / total_secs * 100.0).clamp(0.0, 100.0)
+    } else {
+        0.0
+    };
+
+    Ok(SilenceEstimate {
+        total_secs,
+        silence_secs,
+        saved_percent,
+    })
+}
+
+#[cfg(not(target_os = "android"))]
+#[tauri::command]
+pub async fn video_op_preset(
+    input: String,
+    action: String,
+    start: Option<String>,
+    end: Option<String>,
+) -> Result<VideoOpResult, String> {
+    let input_path = ensure_input(&input)?;
+    let p = ffmpeg_ops::preset(&action, start.as_deref(), end.as_deref())?;
+    ffmpeg_ops::validate_transform_args(&p.args)?;
+    let output = output_for(&input_path, &action, p.out_ext);
+    run_ffmpeg(&input_path, &p.args, &output).await?;
+    Ok(VideoOpResult {
+        output_path: output.to_string_lossy().to_string(),
+    })
+}
+
+#[cfg(not(target_os = "android"))]
+#[tauri::command]
+pub async fn video_op_propose(_instruction: String) -> Result<VideoOpProposal, String> {
+    Err("ai_not_configured".to_string())
+}
+
+#[cfg(not(target_os = "android"))]
+#[tauri::command]
+pub async fn video_op_run(
+    input: String,
+    args: Vec<String>,
+    out_ext: String,
+) -> Result<VideoOpResult, String> {
+    let input_path = ensure_input(&input)?;
+    ffmpeg_ops::validate_transform_args(&args)?;
+    let ext: String = out_ext
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric())
+        .take(4)
+        .collect();
+    let ext = if ext.is_empty() {
+        "mp4".to_string()
+    } else {
+        ext
+    };
+    let output = output_for(&input_path, "ai", &ext);
+    run_ffmpeg(&input_path, &args, &output).await?;
+    Ok(VideoOpResult {
+        output_path: output.to_string_lossy().to_string(),
+    })
+}
