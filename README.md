@@ -26,6 +26,10 @@
   </p>
 </div>
 
+<p align="center">
+  <img src="assets/screenshot.png" alt="Janela do Cobalt Drop na tela de Captura de Rede" width="900">
+</p>
+
 <details>
   <summary>Índice</summary>
   <ol>
@@ -139,7 +143,7 @@ Nas Configurações, o cabeçalho fixo traz abas horizontais e busca rápida com
 ## Estrutura do Projeto
 
 ```text
-├── assets/               # Logo monocromática usada no README e na geração de ícones
+├── assets/               # Logo, captura de tela e arte usada na geração de ícones
 ├── browser-extension/    # Extensão para Chrome e Firefox (+ script sync.mjs)
 ├── scripts/              # Scripts auxiliares de checagem e empacotamento
 ├── src/
