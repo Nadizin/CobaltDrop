@@ -130,7 +130,7 @@ fn detect_install_info(
 #[cfg(target_os = "linux")]
 fn linux_package_markers() -> (bool, bool) {
     use std::path::Path;
-    if Path::new("/var/lib/dpkg/info/omniget.list").exists() {
+    if Path::new("/var/lib/dpkg/info/cobaltdrop.list").exists() {
         return (true, false);
     }
     if let Ok(exe) = std::env::current_exe() {

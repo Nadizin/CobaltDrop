@@ -3,7 +3,10 @@
 fn check_portable_mode() {
     if let Ok(exe) = std::env::current_exe() {
         if let Some(dir) = exe.parent() {
-            if dir.join("portable.txt").exists() || dir.join(".portable").exists() {
+            if cobaltdrop_lib::core::portable::is_portable_exe_name(&exe)
+                || dir.join("portable.txt").exists()
+                || dir.join(".portable").exists()
+            {
                 let data_dir = dir.join("data");
                 let _ = std::fs::create_dir_all(&data_dir);
                 std::env::set_var("COBALTDROP_PORTABLE", "1");

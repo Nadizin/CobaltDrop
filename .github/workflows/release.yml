@@ -1,0 +1,221 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build and publish"
+        required: true
+        default: "v0.1.0"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Windows NSIS installer and release executable
+        run: npx tauri build --bundles nsis
+
+      - name: Stage Windows release assets
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.tag }}" } else { "${{ github.ref_name }}" }
+          $version = $tag.TrimStart("v")
+          New-Item -ItemType Directory -Force -Path "release-assets" | Out-Null
+
+          $nsis = Get-ChildItem -Path "src-tauri/target/release/bundle/nsis/*-setup.exe" | Select-Object -First 1
+          if (-not $nsis) {
+            throw "NSIS setup installer not found in src-tauri/target/release/bundle/nsis/"
+          }
+          $setupOut = "release-assets/Cobalt-Drop_${version}_x64-setup.exe"
+          Copy-Item -Force $nsis.FullName $setupOut
+
+          $exePath = "src-tauri/target/release/cobaltdrop.exe"
+          if (-not (Test-Path $exePath)) {
+            throw "Release executable not found at $exePath"
+          }
+          $portableOut = "release-assets/Cobalt-Drop_${version}_x64-portable.exe"
+          Copy-Item -Force $exePath $portableOut
+
+          foreach ($f in @($setupOut, $portableOut)) {
+            $item = Get-Item $f
+            if ($item.Length -lt 1MB) {
+              throw "Staged asset $f is unexpectedly small ($($item.Length) bytes)"
+            }
+            Write-Host "Staged $f ($([math]::Round($item.Length / 1MB, 2)) MB)"
+          }
+
+      - name: Upload Windows assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-assets
+          path: release-assets/*
+          if-no-files-found: error
+
+  build-linux:
+    runs-on: ubuntu-22.04
+    env:
+      NO_STRIP: "1"
+      APPIMAGE_EXTRACT_AND_RUN: "1"
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential binutils ca-certificates curl file git pkg-config rpm xz-utils zip zsync \
+            libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libasound2-dev \
+            libpipewire-0.3-dev libssl-dev clang libclang-dev patchelf xdg-utils
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Linux AppImage
+        run: |
+          chmod +x scripts/linux/appimage.sh scripts/linux/linuxdeploy-plugin-gtk.sh
+          bash scripts/linux/appimage.sh
+
+      - name: Stage Linux release asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
+          VERSION="${TAG#v}"
+          mkdir -p release-assets
+
+          APPIMAGE="$(find src-tauri/target/release/bundle/appimage -maxdepth 1 -type f -name '*.AppImage' | head -n 1)"
+          if [[ -z "$APPIMAGE" || ! -f "$APPIMAGE" ]]; then
+            echo "AppImage not found in src-tauri/target/release/bundle/appimage/" >&2
+            exit 1
+          fi
+          OUT="release-assets/Cobalt-Drop_${VERSION}_amd64.AppImage"
+          cp -f "$APPIMAGE" "$OUT"
+          chmod +x "$OUT"
+
+          SIZE="$(stat -c%s "$OUT")"
+          if (( SIZE < 1048576 )); then
+            echo "Staged asset $OUT is unexpectedly small ($SIZE bytes)" >&2
+            exit 1
+          fi
+          echo "Staged $OUT ($SIZE bytes)"
+
+      - name: Upload Linux assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-assets
+          path: release-assets/*
+          if-no-files-found: error
+
+  publish-release:
+    needs:
+      - build-windows
+      - build-linux
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Download Windows assets
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-assets
+          path: release-assets
+
+      - name: Download Linux assets
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-assets
+          path: release-assets
+
+      - name: Publish GitHub Release
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
+          VERSION="${TAG#v}"
+
+          SETUP="release-assets/Cobalt-Drop_${VERSION}_x64-setup.exe"
+          PORTABLE="release-assets/Cobalt-Drop_${VERSION}_x64-portable.exe"
+          APPIMAGE="release-assets/Cobalt-Drop_${VERSION}_amd64.AppImage"
+
+          for f in "$SETUP" "$PORTABLE" "$APPIMAGE"; do
+            if [[ ! -f "$f" ]]; then
+              echo "Missing expected asset: $f" >&2
+              exit 1
+            fi
+          done
+
+          CHECKSUMS="$(cd release-assets && sha256sum "$(basename "$SETUP")" "$(basename "$PORTABLE")" "$(basename "$APPIMAGE")")"
+
+          cat > release-notes.md <<EOF
+          Versão ${TAG} do Cobalt Drop com downloads prontos para Windows e Linux.
+
+          ### Arquivos desta release
+
+          * \`Cobalt-Drop_${VERSION}_x64-setup.exe\`: instalador padrão do Windows (menu Iniciar, atalhos e desinstalador).
+          * \`Cobalt-Drop_${VERSION}_x64-portable.exe\`: executável portátil do Windows sem instalação. Salva configurações, banco de dados e perfil do WebView2 na pasta \`data/\` ao lado do arquivo.
+          * \`Cobalt-Drop_${VERSION}_amd64.AppImage\`: pacote AppImage para Linux 64 bits. Dê permissão de execução (\`chmod +x\`) e abra direto.
+
+          ### SHA-256
+
+          \`\`\`text
+          ${CHECKSUMS}
+          \`\`\`
+          EOF
+
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release edit "$TAG" --repo "${{ github.repository }}" \
+              --title "Cobalt Drop ${TAG}" \
+              --notes-file release-notes.md
+            gh release upload "$TAG" --repo "${{ github.repository }}" --clobber \
+              "$SETUP" "$PORTABLE" "$APPIMAGE"
+          else
+            gh release create "$TAG" --repo "${{ github.repository }}" \
+              --title "Cobalt Drop ${TAG}" \
+              --notes-file release-notes.md \
+              "$SETUP" "$PORTABLE" "$APPIMAGE"
+          fi

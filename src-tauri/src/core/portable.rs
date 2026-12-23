@@ -3,6 +3,12 @@
 use std::ffi::OsStr;
 use std::path::{Path, PathBuf};
 
+pub fn is_portable_exe_name(exe: &Path) -> bool {
+    exe.file_stem()
+        .and_then(|s| s.to_str())
+        .is_some_and(|stem| stem.to_ascii_lowercase().contains("portable"))
+}
+
 pub fn portable_webview_dir(data_dir: Option<&Path>) -> Option<PathBuf> {
     data_dir.map(|d| d.join("webview"))
 }
@@ -45,6 +51,13 @@ where
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn detecta_nome_portatil_no_executavel() {
+        assert!(is_portable_exe_name(Path::new("Cobalt-Drop_0.1.0_x64-portable.exe")));
+        assert!(is_portable_exe_name(Path::new("C:/Downloads/CobaltDrop-Portable.exe")));
+        assert!(!is_portable_exe_name(Path::new("C:/Program Files/Cobalt Drop/cobaltdrop.exe")));
+    }
 
     #[test]
     fn nao_portatil_nao_sobrescreve_o_padrao_do_tauri() {

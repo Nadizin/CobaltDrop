@@ -2,6 +2,7 @@
 
 [![Stargazers][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
+[![Release][release-shield]][release-url]
 [![License][license-shield]][license-url]
 
 <br />
@@ -14,6 +15,9 @@
 
   <p align="center">
     Aplicativo desktop leve para baixar vídeos, áudios, galerias e fluxos capturados direto da rede.
+    <br />
+    <br />
+    <a href="https://github.com/Nadizin/CobaltDrop/releases/latest"><strong>Baixar Release »</strong></a>
     <br />
     <br />
     <a href="https://github.com/Nadizin/CobaltDrop/issues/new?labels=bug">Reportar Bug</a>
@@ -34,6 +38,7 @@
     <li>
       <a href="#comecando">Começando</a>
       <ul>
+        <li><a href="#download">Download</a></li>
         <li><a href="#pre-requisitos">Pré-requisitos</a></li>
         <li><a href="#instalacao">Instalação</a></li>
       </ul>
@@ -69,7 +74,15 @@ O aplicativo abre por padrão em português do Brasil, com inglês como segunda 
 
 ## Começando
 
-Você pode compilar o Cobalt Drop localmente a partir do código-fonte em Windows, macOS ou Linux.
+Se você quer apenas usar o programa, baixe os arquivos prontos na página de releases. Para compilar a partir do código-fonte, siga os passos abaixo.
+
+### Download
+
+As versões compiladas ficam em [Releases](https://github.com/Nadizin/CobaltDrop/releases/latest):
+
+* `Cobalt-Drop_<versão>_x64-setup.exe` para instalar normalmente no Windows
+* `Cobalt-Drop_<versão>_x64-portable.exe` para usar no Windows sem instalar, salvando os dados em `data/` ao lado do executável
+* `Cobalt-Drop_<versão>_amd64.AppImage` para rodar em Linux 64 bits
 
 ### Pré-requisitos
 
@@ -163,6 +176,8 @@ Repositório: [https://github.com/Nadizin/CobaltDrop](https://github.com/Nadizin
 [stars-url]: https://github.com/Nadizin/CobaltDrop/stargazers
 [issues-shield]: https://img.shields.io/github/issues/Nadizin/CobaltDrop.svg?style=for-the-badge&color=000000
 [issues-url]: https://github.com/Nadizin/CobaltDrop/issues
+[release-shield]: https://img.shields.io/github/v/release/Nadizin/CobaltDrop.svg?style=for-the-badge&color=000000
+[release-url]: https://github.com/Nadizin/CobaltDrop/releases/latest
 [license-shield]: https://img.shields.io/github/license/Nadizin/CobaltDrop.svg?style=for-the-badge&color=000000
 [license-url]: https://github.com/Nadizin/CobaltDrop/blob/main/LICENSE
 [Tauri-badge]: https://img.shields.io/badge/Tauri_2-000000?style=for-the-badge&logo=tauri&logoColor=white
