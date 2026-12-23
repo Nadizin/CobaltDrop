@@ -1188,7 +1188,6 @@
     "success_open": "ເປີດການດາວໂຫຼດ",
     "success_folder": "Downloading to {{folder}}",
     "success_show_folder": "ສະແດງໂຟລເດີ",
-    "mcp_hint": "ກຳລັງໃຊ້ Claude Code, Cursor ຫຼື Codex ບໍ? [ເຊື່ອມຕໍ່ຜ່ານ MCP]",
     "loop_tip_label": "ສະແດງຄຳແນະນຳດ່ວນ",
     "loop_tip_search": "ຄຳແນະນຳ: ກົດ {{key}} ເພື່ອໄປຫາເຄື່ອງມື, ຄອສ ຫຼື ການຕັ້ງຄ່າໃດກໍໄດ້.",
     "loop_tip_courses": "ຄຳແນະນຳ: ວາງລິ້ງ Udemy ຫຼື Hotmart ເພື່ອເປີດຄອສໂດຍກົງ.",

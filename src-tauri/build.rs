@@ -16,6 +16,19 @@ fn main() {
             }
         }
     }
+    // tauri-build does not emit rerun-if-changed for the bundled icons, so Windows
+    // keeps linking the stale icon resource after the logo files change.
+    for icon in [
+        "icons/icon.ico",
+        "icons/icon.icns",
+        "icons/icon.png",
+        "icons/32x32.png",
+        "icons/64x64.png",
+        "icons/128x128.png",
+        "icons/128x128@2x.png",
+    ] {
+        println!("cargo:rerun-if-changed={icon}");
+    }
     let msvc = std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows")
         && std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc");
     if msvc {

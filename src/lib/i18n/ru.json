@@ -1188,7 +1188,6 @@
     "success_open": "Открыть загрузки",
     "success_folder": "Скачивается в {{folder}}",
     "success_show_folder": "Показать папку",
-    "mcp_hint": "Используете Claude Code, Cursor или Codex? [Подключить через MCP]",
     "loop_tip_label": "Показать подсказку",
     "loop_tip_search": "Совет: нажмите {{key}}, чтобы быстро перейти к любому инструменту, курсу или настройке.",
     "loop_tip_courses": "Совет: вставьте ссылку Udemy или Hotmart, чтобы сразу открыть курс.",

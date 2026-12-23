@@ -1568,9 +1568,6 @@
             })}
           </a>
         {/if}
-        {@const mcpHint = splitLink($t("home.mcp_hint") as string)}
-        <p class="mcp-hint">{mcpHint.before}<a href="/settings?tab=ai&section=connect" class="inline-link">{mcpHint.link}</a>{mcpHint.after}</p>
-
         {#if setupPillVisible}
           <div class="setup-pill" role="status">
             <a href="/settings?tab=integrations&section=extension" class="setup-pill-link">
@@ -2647,18 +2644,6 @@
   .first-terms {
     font-size: 12px;
     color: var(--text-dim);
-  }
-
-  .mcp-hint {
-    text-align: center;
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    margin: 0;
-  }
-
-  .mcp-hint .inline-link {
-    color: var(--accent-text);
-    font-weight: 600;
   }
 
   .inline-link {

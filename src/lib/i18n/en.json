@@ -1189,7 +1189,6 @@
     "success_open": "Open Downloads",
     "success_folder": "Downloading to {{folder}}",
     "success_show_folder": "Show folder",
-    "mcp_hint": "Using Claude Code, Cursor or Codex? [Connect via MCP]",
     "loop_tip_label": "Show a quick tip",
     "loop_tip_search": "Tip: Press {{key}} to jump to any tool, course or setting.",
     "loop_tip_courses": "Tip: Paste any Udemy or Hotmart link to open your course directly.",

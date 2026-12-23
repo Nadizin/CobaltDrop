@@ -1188,7 +1188,6 @@
     "success_open": "ダウンロードを開く",
     "success_folder": "{{folder}} にダウンロード中",
     "success_show_folder": "フォルダーを表示",
-    "mcp_hint": "Claude Code、Cursor、Codex をお使いですか？[MCP で接続]",
     "loop_tip_label": "ヒントを表示",
     "loop_tip_search": "ヒント：{{key}} でツール・コース・設定にすぐ移動できます。",
     "loop_tip_courses": "ヒント：Udemy や Hotmart のリンクを貼るとコースを直接開けます。",

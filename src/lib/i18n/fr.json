@@ -1188,7 +1188,6 @@
     "success_open": "Ouvrir les téléchargements",
     "success_folder": "Téléchargement dans {{folder}}",
     "success_show_folder": "Afficher le dossier",
-    "mcp_hint": "Vous utilisez Claude Code, Cursor ou Codex ? [Connecter via MCP]",
     "loop_tip_label": "Afficher une astuce",
     "loop_tip_search": "Astuce : appuyez sur {{key}} pour accéder à tout outil, cours ou réglage.",
     "loop_tip_courses": "Astuce : collez un lien Udemy ou Hotmart pour ouvrir votre cours directement.",

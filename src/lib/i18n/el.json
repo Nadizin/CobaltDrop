@@ -1188,7 +1188,6 @@
     "success_open": "Άνοιγμα Λήψεων",
     "success_folder": "Downloading to {{folder}}",
     "success_show_folder": "Εμφάνιση φακέλου",
-    "mcp_hint": "Χρησιμοποιείτε Claude Code, Cursor ή Codex; [Σύνδεση μέσω MCP]",
     "loop_tip_label": "Εμφάνιση συμβουλής",
     "loop_tip_search": "Συμβουλή: πατήστε {{key}} για άμεση μετάβαση σε εργαλεία, μαθήματα ή ρυθμίσεις.",
     "loop_tip_courses": "Συμβουλή: επικολλήστε έναν σύνδεσμο Udemy ή Hotmart για άμεσο άνοιγμα.",

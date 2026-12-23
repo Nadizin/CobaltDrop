@@ -1188,7 +1188,6 @@
     "success_open": "開啟下載",
     "success_folder": "正在下載到 {{folder}}",
     "success_show_folder": "顯示資料夾",
-    "mcp_hint": "正在使用 Claude Code、Cursor 或 Codex？[透過 MCP 連線]",
     "loop_tip_label": "顯示快速提示",
     "loop_tip_search": "提示：按 {{key}} 快速跳轉到任何工具、課程或設定。",
     "loop_tip_courses": "提示：貼上 Udemy 或 Hotmart 連結即可直接開啟課程。",

@@ -1188,7 +1188,6 @@
     "success_open": "باز کردن دانلودها",
     "success_folder": "Downloading to {{folder}}",
     "success_show_folder": "نمایش پوشه",
-    "mcp_hint": "از Claude Code، Cursor یا Codex استفاده می‌کنید؟ [اتصال از طریق MCP]",
     "loop_tip_label": "نمایش نکته سریع",
     "loop_tip_search": "نکته: کلید {{key}} را بزنید تا سریع به هر ابزار، دوره یا تنظیم بروید.",
     "loop_tip_courses": "نکته: لینک Udemy یا Hotmart را بچسبانید تا مستقیم دوره باز شود.",

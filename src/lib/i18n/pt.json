@@ -1189,7 +1189,6 @@
     "success_open": "Abrir Downloads",
     "success_folder": "Baixando em {{folder}}",
     "success_show_folder": "Mostrar pasta",
-    "mcp_hint": "Usando Claude Code, Cursor ou Codex? [Conectar via MCP]",
     "loop_tip_label": "Mostrar dica rápida",
     "loop_tip_search": "Dica: pressione {{key}} para ir direto a qualquer ferramenta, curso ou ajuste.",
     "loop_tip_courses": "Dica: cole qualquer link da Udemy ou Hotmart para abrir o curso direto.",
