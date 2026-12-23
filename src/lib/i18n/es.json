@@ -1189,13 +1189,11 @@
     "success_folder": "Descargando en {{folder}}",
     "success_show_folder": "Mostrar carpeta",
     "loop_tip_label": "Mostrar un consejo rápido",
-    "loop_tip_search": "Consejo: pulsa {{key}} para ir a cualquier herramienta, curso o ajuste.",
-    "loop_tip_courses": "Consejo: pega un enlace de Udemy o Hotmart para abrir el curso al instante.",
+    "loop_tip_search": "Consejo: pulsa {{key}} para ir a cualquier herramienta o ajuste.",
     "loop_tip_batch": "Consejo: pega varios enlaces a la vez para descargarlos juntos.",
     "loop_tip_drop": "Consejo: suelta un archivo .torrent o una lista .txt aquí.",
     "starter_label": "Acciones rápidas",
     "chip_clipboard": "Enlace en portapapeles — Pegar y abrir",
-    "chip_courses": "Cursos — Udemy, Hotmart y más",
     "chip_try_speed": "Probar velocidad con archivo de 5 MB",
     "course_badge": "Curso en línea",
     "course_status_signed_in": "Sesión iniciada en {{name}} — listo para cargar lecciones.",
@@ -1206,10 +1204,7 @@
     "course_browse_library": "Ver Mis Cursos en {{name}}",
     "first_milestone_title": "¡Primera descarga guardada!",
     "setup_pill_step": "Paso 2/3",
-    "setup_pill_extension": "Vincula la extensión del navegador para capturas en un clic",
-    "courses_btn_title": "Cursos",
-    "courses_btn_sub": "Udemy, Hotmart, CourseFlix y más",
-    "courses_btn_action": "Abrir"
+    "setup_pill_extension": "Vincula la extensión del navegador para capturas en un clic"
   },
   "downloads": {
     "phase_downloading": "Descargando",

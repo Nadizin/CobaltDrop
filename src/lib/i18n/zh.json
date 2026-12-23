@@ -1189,13 +1189,11 @@
     "success_folder": "正在下载到 {{folder}}",
     "success_show_folder": "显示文件夹",
     "loop_tip_label": "显示快捷提示",
-    "loop_tip_search": "提示：按 {{key}} 快速跳转到任意工具、课程或设置。",
-    "loop_tip_courses": "提示：粘贴 Udemy 或 Hotmart 链接即可直接打开课程。",
+    "loop_tip_search": "提示：按 {{key}} 快速跳转到任意工具或设置。",
     "loop_tip_batch": "提示：一次粘贴多个链接即可批量下载。",
     "loop_tip_drop": "提示：将 .torrent 文件或 .txt 链接列表拖放到此处。",
     "starter_label": "快捷操作",
     "chip_clipboard": "检测到剪贴板链接 — 粘贴并打开",
-    "chip_courses": "课程 — Udemy、Hotmart 等",
     "chip_try_speed": "试用 5 MB 测速文件",
     "course_badge": "在线课程",
     "course_status_signed_in": "已登录 {{name}} — 准备加载课程内容。",
@@ -1206,10 +1204,7 @@
     "course_browse_library": "浏览我的 {{name}} 课程",
     "first_milestone_title": "首个下载已保存！",
     "setup_pill_step": "设置 2/3",
-    "setup_pill_extension": "配对浏览器扩展以一键捕获",
-    "courses_btn_title": "课程",
-    "courses_btn_sub": "Udemy、Hotmart、CourseFlix 等",
-    "courses_btn_action": "打开"
+    "setup_pill_extension": "配对浏览器扩展以一键捕获"
   },
   "downloads": {
     "phase_downloading": "下载中",

@@ -1189,13 +1189,11 @@
     "success_folder": "Downloading to {{folder}}",
     "success_show_folder": "ສະແດງໂຟລເດີ",
     "loop_tip_label": "ສະແດງຄຳແນະນຳດ່ວນ",
-    "loop_tip_search": "ຄຳແນະນຳ: ກົດ {{key}} ເພື່ອໄປຫາເຄື່ອງມື, ຄອສ ຫຼື ການຕັ້ງຄ່າໃດກໍໄດ້.",
-    "loop_tip_courses": "ຄຳແນະນຳ: ວາງລິ້ງ Udemy ຫຼື Hotmart ເພື່ອເປີດຄອສໂດຍກົງ.",
+    "loop_tip_search": "ຄຳແນະນຳ: ກົດ {{key}} ເພື່ອໄປຫາເຄື່ອງມື ຫຼື ການຕັ້ງຄ່າໃດກໍໄດ້.",
     "loop_tip_batch": "ຄຳແນະນຳ: ວາງຫຼາຍລິ້ງພ້ອມກັນເພື່ອດາວໂຫຼດເປັນຊຸດ.",
     "loop_tip_drop": "ຄຳແນະນຳ: ລາກໄຟລ໌ .torrent ຫຼື ລາຍການ .txt ມາວາງທີ່ນີ້.",
     "starter_label": "ຄຳສັ່ງດ່ວນ",
     "chip_clipboard": "ພົບລິ້ງໃນຄລິບບອດ — ວາງ ແລະ ເປີດ",
-    "chip_courses": "ຄອສຮຽນ — Udemy, Hotmart ແລະ ອື່ນໆ",
     "chip_try_speed": "ທົດສອບຄວາມໄວດ້ວຍໄຟລ໌ 5 MB",
     "course_badge": "ຄອສອອນໄລນ໌",
     "course_status_signed_in": "ເຂົ້າສູ່ລະບົບ {{name}} ແລ້ວ — ພ້ອມໂຫຼດບົດຮຽນ.",
@@ -1206,10 +1204,7 @@
     "course_browse_library": "ເບິ່ງຄອສ {{name}} ຂອງຂ້ອຍ",
     "first_milestone_title": "ບັນທຶກການດາວໂຫຼດຄັ້ງທຳອິດແລ້ວ!",
     "setup_pill_step": "ຕັ້ງຄ່າ 2/3",
-    "setup_pill_extension": "ຈັບຄູ່ສ່ວນຂະຫຍາຍເບຣົາເຊີເພື່ອດຶງດ້ວຍຄລິກດຽວ",
-    "courses_btn_title": "ຄອສຮຽນ",
-    "courses_btn_sub": "Udemy, Hotmart, CourseFlix ແລະ ອື່ນໆ",
-    "courses_btn_action": "ເປີດ"
+    "setup_pill_extension": "ຈັບຄູ່ສ່ວນຂະຫຍາຍເບຣົາເຊີເພື່ອດຶງດ້ວຍຄລິກດຽວ"
   },
   "downloads": {
     "phase_downloading": "ກຳລັງດາວໂຫຼດ",

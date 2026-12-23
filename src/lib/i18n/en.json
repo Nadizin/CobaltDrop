@@ -1190,13 +1190,11 @@
     "success_folder": "Downloading to {{folder}}",
     "success_show_folder": "Show folder",
     "loop_tip_label": "Show a quick tip",
-    "loop_tip_search": "Tip: Press {{key}} to jump to any tool, course or setting.",
-    "loop_tip_courses": "Tip: Paste any Udemy or Hotmart link to open your course directly.",
+    "loop_tip_search": "Tip: Press {{key}} to jump to any tool or setting.",
     "loop_tip_batch": "Tip: Paste multiple links at once to download them together.",
     "loop_tip_drop": "Tip: Drop a .torrent file or .txt link list anywhere here.",
     "starter_label": "Quick actions",
     "chip_clipboard": "Link on clipboard — Paste & open",
-    "chip_courses": "Courses — Udemy, Hotmart & more",
     "chip_try_speed": "Try a 5 MB speed test file",
     "course_badge": "Online course",
     "course_status_signed_in": "Signed in to {{name}} — ready to load course lessons.",
@@ -1207,10 +1205,7 @@
     "course_browse_library": "Browse My {{name}} Courses",
     "first_milestone_title": "First download saved!",
     "setup_pill_step": "Setup 2/3",
-    "setup_pill_extension": "Pair browser extension for one-click captures",
-    "courses_btn_title": "Courses",
-    "courses_btn_sub": "Udemy, Hotmart, CourseFlix & more",
-    "courses_btn_action": "Open"
+    "setup_pill_extension": "Pair browser extension for one-click captures"
   },
   "downloads": {
     "phase_downloading": "Downloading",

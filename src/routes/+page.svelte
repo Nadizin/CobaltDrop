@@ -159,7 +159,6 @@
   const SITES_URL = "https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md";
   const LOOP_TIP_KEYS = [
     "home.loop_tip_search",
-    "home.loop_tip_courses",
     "home.loop_tip_batch",
     "home.loop_tip_drop",
   ] as const;
@@ -1512,25 +1511,6 @@
           <p class="loop-tip" role="status">{loopTipText}</p>
         {/if}
 
-        <a href="/global" class="courses-entry">
-          <span class="courses-entry-icon" aria-hidden="true">
-            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2.5 7 10 3.5 17.5 7 10 10.5 2.5 7z" />
-              <path d="M5.5 8.5v5c0 1.4 2 2.5 4.5 2.5s4.5-1.1 4.5-2.5v-5" />
-            </svg>
-          </span>
-          <span class="courses-entry-copy">
-            <span class="courses-entry-title">{$t("home.courses_btn_title")}</span>
-            <span class="courses-entry-sub">{$t("home.courses_btn_sub")}</span>
-          </span>
-          <span class="courses-entry-cta" aria-hidden="true">
-            <span>{$t("home.courses_btn_action")}</span>
-            <svg class="courses-entry-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3.5 8h9M9 4.5 12.5 8 9 11.5" />
-            </svg>
-          </span>
-        </a>
-
         {#if clipboardUrl || firstRun || dlStats.totalDownloads === 0}
           <div class="starter-chips" aria-label={$t("home.starter_label") as string}>
             {#if clipboardUrl}
@@ -2338,136 +2318,6 @@
     text-align: center;
     font-size: var(--text-xs);
     color: var(--text-muted);
-  }
-
-  .courses-entry {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    width: 100%;
-    min-height: 54px;
-    padding-block: 10px;
-    padding-inline: 12px 14px;
-    border-radius: var(--radius-lg);
-    background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface));
-    border: var(--hairline, 1px) solid color-mix(in srgb, var(--accent) 30%, var(--content-border));
-    color: var(--text);
-    text-decoration: none;
-    box-sizing: border-box;
-    transition:
-      background var(--duration-fast) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out),
-      transform var(--duration-fast) var(--ease-out);
-  }
-
-  @media (hover: hover) {
-    .courses-entry:hover {
-      background: color-mix(in srgb, var(--accent-soft) 80%, var(--surface));
-      border-color: color-mix(in srgb, var(--accent) 52%, var(--content-border));
-    }
-
-    .courses-entry:hover .courses-entry-cta {
-      background: var(--cta);
-      color: var(--on-cta);
-      border-color: var(--cta);
-    }
-
-    .courses-entry:hover .courses-entry-arrow {
-      transform: translateX(2px);
-    }
-
-    :global([dir="rtl"]) .courses-entry:hover .courses-entry-arrow {
-      transform: scaleX(-1) translateX(2px);
-    }
-  }
-
-  .courses-entry:active {
-    transform: scale(var(--btn-press-scale, 0.99));
-  }
-
-  .courses-entry:focus-visible {
-    outline: var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
-  }
-
-  .courses-entry-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: var(--radius-md);
-    background: var(--accent-soft);
-    color: var(--accent-text, var(--accent));
-    border: var(--hairline, 1px) solid color-mix(in srgb, var(--accent) 26%, transparent);
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-  }
-
-  .courses-entry-copy {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    text-align: start;
-  }
-
-  .courses-entry-title {
-    font-family: var(--font-display);
-    font-size: var(--text-base);
-    font-weight: var(--display-weight, 600);
-    line-height: 1.25;
-    color: var(--text);
-  }
-
-  .courses-entry-sub {
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-    line-height: 1.35;
-    overflow-wrap: anywhere;
-  }
-
-  .courses-entry-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    height: 30px;
-    padding-inline: 11px 9px;
-    border-radius: var(--btn-radius, var(--radius-md));
-    background: var(--pane-bg, var(--bg));
-    color: var(--text);
-    border: var(--hairline, 1px) solid var(--content-border);
-    font-size: var(--text-xs);
-    font-weight: 600;
-    flex-shrink: 0;
-    transition:
-      background var(--duration-fast) var(--ease-out),
-      color var(--duration-fast) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out);
-  }
-
-  .courses-entry-arrow {
-    transition: transform var(--duration-fast) var(--ease-out);
-  }
-
-  :global([dir="rtl"]) .courses-entry-arrow {
-    transform: scaleX(-1);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .courses-entry,
-    .courses-entry-cta,
-    .courses-entry-arrow {
-      transition: none;
-    }
-
-    .courses-entry:active,
-    .courses-entry:hover .courses-entry-arrow {
-      transform: none;
-    }
-
-    :global([dir="rtl"]) .courses-entry:hover .courses-entry-arrow {
-      transform: scaleX(-1);
-    }
   }
 
   .starter-chips {
