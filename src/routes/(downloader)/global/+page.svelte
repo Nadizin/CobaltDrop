@@ -875,9 +875,10 @@
               <PlatformLogo id={detectedUrlPlatform} name="" size={24} rounded="sm" />
             </span>
           {:else}
-            <svg class="input-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M8.5 11.5a4 4 0 0 0 5.66 0l2-2a4 4 0 0 0-5.66-5.66l-1.1 1.1" />
-              <path d="M11.5 8.5a4 4 0 0 0-5.66 0l-2 2a4 4 0 0 0 5.66 5.66l1.1-1.1" />
+            <svg class="input-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 17H7A5 5 0 0 1 7 7h2" />
+              <path d="M15 7h2a5 5 0 1 1 0 10h-2" />
+              <path d="M8 12h8" />
             </svg>
           {/if}
           <input
@@ -1547,25 +1548,31 @@
 
   .input-ic {
     position: absolute;
-    inset-inline-start: 12px;
-    width: 16px;
-    height: 16px;
+    inset-inline-start: 14px;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    transform: translateY(-50%);
     color: var(--text-dim);
     pointer-events: none;
+    z-index: 1;
   }
 
   .input-logo {
     position: absolute;
-    inset-inline-start: 8px;
+    inset-inline-start: 9px;
+    top: 0;
+    bottom: 0;
     display: inline-flex;
     align-items: center;
     pointer-events: none;
+    z-index: 1;
   }
 
   .input-wrap input {
     width: 100%;
     height: 40px;
-    padding-inline: 38px 34px;
+    padding-inline: 42px 38px;
     border-radius: var(--input-radius, var(--radius-md));
     border: var(--hairline, 1px) solid var(--input-border, var(--content-border));
     background: var(--surface-sunken, var(--bg));
@@ -1575,12 +1582,14 @@
   }
 
   .input-wrap.has-logo input {
-    padding-inline-start: 42px;
+    padding-inline-start: 44px;
   }
 
   .input-clear {
     position: absolute;
     inset-inline-end: 8px;
+    top: 50%;
+    transform: translateY(-50%);
     width: 22px;
     height: 22px;
     display: grid;
@@ -1591,6 +1600,7 @@
     color: var(--text-dim);
     cursor: pointer;
     padding: 0;
+    z-index: 1;
   }
 
   @media (hover: hover) {
