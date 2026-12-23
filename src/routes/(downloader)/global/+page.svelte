@@ -869,7 +869,7 @@
   <SpotlightCard accent={heroAccent} class="hero-card">
     <form class="hero" onsubmit={(e) => { e.preventDefault(); find(); }}>
       <div class="hero-row">
-        <div class="input-wrap" class:has-logo={!!detectedUrlPlatform}>
+        <div class="input-wrap">
           {#if detectedUrlPlatform}
             <span class="input-logo">
               <PlatformLogo id={detectedUrlPlatform} name="" size={24} rounded="sm" />
@@ -1544,52 +1544,55 @@
     position: relative;
     display: flex;
     align-items: center;
-  }
-
-  .input-ic {
-    position: absolute;
-    inset-inline-start: 14px;
-    top: 50%;
-    width: 18px;
-    height: 18px;
-    transform: translateY(-50%);
-    color: var(--text-dim);
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .input-logo {
-    position: absolute;
-    inset-inline-start: 9px;
-    top: 0;
-    bottom: 0;
-    display: inline-flex;
-    align-items: center;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .input-wrap input {
-    width: 100%;
+    gap: 10px;
     height: 40px;
-    padding-inline: 42px 38px;
+    padding-inline: 14px 8px;
     border-radius: var(--input-radius, var(--radius-md));
     border: var(--hairline, 1px) solid var(--input-border, var(--content-border));
     background: var(--surface-sunken, var(--bg));
-    color: var(--text);
-    font-size: var(--text-base);
     transition: border-color var(--duration-fast) var(--ease-out);
   }
 
-  .input-wrap.has-logo input {
-    padding-inline-start: 44px;
+  .input-wrap:focus-within {
+    border-color: var(--accent);
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .input-ic {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    color: var(--text-dim);
+    pointer-events: none;
+  }
+
+  .input-logo {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .input-wrap input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: var(--text-base);
+    outline: none;
+  }
+
+  .input-wrap input:focus-visible {
+    outline: none;
   }
 
   .input-clear {
-    position: absolute;
-    inset-inline-end: 8px;
-    top: 50%;
-    transform: translateY(-50%);
+    flex: 0 0 auto;
     width: 22px;
     height: 22px;
     display: grid;
@@ -1600,7 +1603,6 @@
     color: var(--text-dim);
     cursor: pointer;
     padding: 0;
-    z-index: 1;
   }
 
   @media (hover: hover) {
@@ -1611,7 +1613,6 @@
   }
 
   .input-clear:focus-visible,
-  .input-wrap input:focus-visible,
   .urlbar input:focus-visible,
   .course-search:focus-visible {
     outline: var(--focus-ring);

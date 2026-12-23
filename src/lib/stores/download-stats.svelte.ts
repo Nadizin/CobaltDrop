@@ -32,3 +32,10 @@ export function recordDownloadComplete(bytes: number) {
   };
   save(stats);
 }
+
+export function resetDownloadStats() {
+  stats = { totalDownloads: 0, totalBytes: 0 };
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {}
+}

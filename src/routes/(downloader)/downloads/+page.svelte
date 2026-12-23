@@ -18,7 +18,7 @@
     type QueueKind,
     type StreamInfo,
   } from "$lib/stores/download-store.svelte";
-  import { getDownloadStats } from "$lib/stores/download-stats.svelte";
+  import { getDownloadStats, resetDownloadStats } from "$lib/stores/download-stats.svelte";
   import PlatformIcon from "#components/icons/PlatformIcon.svelte";
   import QueueKindBadge from "#components/download/QueueKindBadge.svelte";
   import CobaltdropMark from "#components/shell/CobaltdropMark.svelte";
@@ -731,6 +731,7 @@
     }))) return;
     try {
       await invoke("clear_download_history");
+      resetDownloadStats();
       historyEntries = [];
     } catch (e: any) {
       const msg = typeof e === "string" ? e : e.message ?? $t("common.error");
